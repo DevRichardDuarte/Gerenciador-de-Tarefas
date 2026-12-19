@@ -28,7 +28,6 @@ app.get("/tarefas", function (req, res) {
 app.post("/tarefas", function (req, res) {
     const texto = req.body.texto;
 
-    // Se não veio texto, responde com erro
     if (!texto || texto.trim() === "") {
         return res.status(400).json({ erro: "O texto é obrigatório" });
     }
@@ -40,7 +39,35 @@ app.post("/tarefas", function (req, res) {
     res.status(201).json(nova);
 });
 
-// Liga o servidor
+// DELETE /tarefas/:id: apaga uma tarefa
+app.delete("/tarefas/:id", function (req, res) {
+    const id = Number(req.params.id);
+
+    tarefas = tarefas.filter(function (tarefa) {
+        return tarefa.id !== id;
+    });
+
+    res.status(204).send();
+});
+
+// PATCH /tarefas/:id: marca ou desmarca como concluída
+app.patch("/tarefas/:id", function (req, res) {
+    const id = Number(req.params.id);
+
+    const tarefa = tarefas.find(function (t) {
+        return t.id === id;
+    });
+
+    if (!tarefa) {
+        return res.status(404).json({ erro: "Tarefa não encontrada" });
+    }
+
+    tarefa.concluida = !tarefa.concluida;
+
+    res.json(tarefa);
+});
+
+// Liga o servidor (sempre por último)
 app.listen(PORTA, function () {
     console.log("Servidor rodando em http://localhost:" + PORTA);
 });

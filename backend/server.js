@@ -1,5 +1,6 @@
 // Importa o Express
 const express = require("express");
+const path = require("path");
 
 // Cria o servidor
 const app = express();
@@ -7,17 +8,14 @@ const PORTA = 3000;
 
 // Permite ao servidor entender dados enviados em formato JSON
 app.use(express.json());
+// Entrega os arquivos da pasta frontend (index.html, style.css, script.js)
+app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 // "Caderninho" do servidor (por enquanto, na memória)
 let tarefas = [
     { id: 1, texto: "Estudar HTML", concluida: false }
 ];
 let proximoId = 2;
-
-// Rota principal
-app.get("/", function (req, res) {
-    res.send("Servidor funcionando!");
-});
 
 // GET /tarefas: devolve todas as tarefas
 app.get("/tarefas", function (req, res) {

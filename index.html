@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 
 <!-- ===== CABEÇALHO: informações da página (não aparece na tela) ===== -->
+
 <head>
     <!-- Permite acentos e símbolos (ç, ã, é) -->
     <meta charset="UTF-8">
@@ -14,9 +15,11 @@
 
     <!-- Liga o arquivo de estilos (cores, fontes, espaçamento) -->
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script> <!-- Liga o JavaScript -->
 </head>
 
 <!-- ===== CORPO: tudo o que aparece na tela ===== -->
+
 <body>
 
     <!-- Título principal da página -->
@@ -26,16 +29,15 @@
     <main>
 
         <!-- Formulário: campo e botão para adicionar uma tarefa -->
-        <form>
+        <form id="form-tarefa">
             <!-- Campo onde o usuário digita a tarefa -->
-            <input type="text" name="tarefa" placeholder="Digite uma tarefa">
-
+            <input type="text" id="campo-tarefa" name="tarefa" placeholder="Digite uma tarefa">
             <!-- Botão que envia a tarefa digitada -->
             <button type="submit">Adicionar</button>
         </form>
 
         <!-- Lista de tarefas: cada <li> é uma tarefa -->
-        <ul>
+        <ul id="lista-tarefas">
 
             <!-- Tarefa 1 -->
             <li>

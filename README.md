@@ -6,10 +6,10 @@ Projeto full stack de lista de tarefas, criado para praticar desenvolvimento web
 
 - [x] Layout da página (HTML e CSS)
 - [x] Layout responsivo para celular
-- [ ] Adicionar tarefas
-- [ ] Marcar tarefas como concluídas
-- [ ] Excluir tarefas
-- [ ] Salvar tarefas em banco de dados
+- [x] Adicionar tarefas
+- [x] Marcar tarefas como concluídas
+- [x] Excluir tarefas
+- [x] Salvar tarefas em banco de dados
 
 ## Tecnologias
 

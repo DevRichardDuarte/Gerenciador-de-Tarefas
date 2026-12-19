@@ -32,12 +32,17 @@ formulario.addEventListener("submit", function (evento) {
     campo.value = "";       // Limpa o campo
     campo.focus();          // Devolve o cursor ao campo
 });
-// Quando clicarem em qualquer lugar da lista...
+// Quando clicarem em algo dentro da lista...
 lista.addEventListener("click", function (evento) {
 
-    // ...se o clique foi em um botão (o Excluir)
+    // Se clicaram em um botão (Excluir): remove o cartão
     if (evento.target.tagName === "BUTTON") {
-        const item = evento.target.parentElement;   // pega o cartão onde o botão está
-        item.remove();                              // remove o cartão da tela
+        const item = evento.target.parentElement;
+        item.remove();
+    }
+
+    // Se clicaram no texto: marca ou desmarca como concluída
+    if (evento.target.tagName === "SPAN") {
+        evento.target.classList.toggle("concluida");
     }
 });

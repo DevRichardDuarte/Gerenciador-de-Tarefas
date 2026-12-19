@@ -94,7 +94,16 @@ li button {
 li button:hover {
     background-color: #e74c3c;          /* Vermelho mais claro */
 }
+/* Texto da tarefa: mãozinha para mostrar que dá para clicar */
+li span {
+    cursor: pointer;
+}
 
+/* Tarefa concluída: texto riscado e cinza */
+li span.concluida {
+    text-decoration: line-through;   /* Risco no meio do texto */
+    color: #888;                     /* Cinza */
+}
 
 /* ==========================================================
    CELULAR: ajustes para telas de até 600px

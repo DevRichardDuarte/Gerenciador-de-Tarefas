@@ -5,12 +5,42 @@ const express = require("express");
 const app = express();
 const PORTA = 3000;
 
-// Rota principal: responde quando alguém acessa o endereço "/"
+// Permite ao servidor entender dados enviados em formato JSON
+app.use(express.json());
+
+// "Caderninho" do servidor (por enquanto, na memória)
+let tarefas = [
+    { id: 1, texto: "Estudar HTML", concluida: false }
+];
+let proximoId = 2;
+
+// Rota principal
 app.get("/", function (req, res) {
     res.send("Servidor funcionando!");
 });
 
-// Liga o servidor e fica esperando pedidos
+// GET /tarefas: devolve todas as tarefas
+app.get("/tarefas", function (req, res) {
+    res.json(tarefas);
+});
+
+// POST /tarefas: recebe uma tarefa nova e guarda
+app.post("/tarefas", function (req, res) {
+    const texto = req.body.texto;
+
+    // Se não veio texto, responde com erro
+    if (!texto || texto.trim() === "") {
+        return res.status(400).json({ erro: "O texto é obrigatório" });
+    }
+
+    const nova = { id: proximoId, texto: texto.trim(), concluida: false };
+    proximoId++;
+    tarefas.push(nova);
+
+    res.status(201).json(nova);
+});
+
+// Liga o servidor
 app.listen(PORTA, function () {
     console.log("Servidor rodando em http://localhost:" + PORTA);
 });

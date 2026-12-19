@@ -1,74 +1,118 @@
+/* ==========================================================
+   GERAL: página inteira e título
+   ========================================================== */
+
+/* Corpo da página: fonte, cor de fundo e largura */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    max-width: 500px;
-    margin: 40px auto;
-    padding: 0 16px;
+    font-family: Arial, sans-serif;     /* Fonte de todo o texto */
+    background-color: #f4f4f4;          /* Fundo cinza bem claro */
+    max-width: 500px;                   /* Largura máxima: não estica em telas grandes */
+    margin: 40px auto;                  /* 40px em cima/embaixo; "auto" centraliza */
+    padding: 0 16px;                    /* Respiro nas laterais */
 }
 
+/* Título principal */
 h1 {
-    color: #1f3a5f;
-    text-align: center;
+    color: #1f3a5f;                     /* Azul escuro */
+    text-align: center;                 /* Centraliza o texto */
 }
+
+
+/* ==========================================================
+   FORMULÁRIO: campo de texto e botão Adicionar
+   ========================================================== */
+
+/* Coloca o campo e o botão lado a lado */
 form {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
+    display: flex;                      /* Ativa o Flexbox (itens em linha) */
+    gap: 8px;                           /* Espaço entre o campo e o botão */
+    margin-bottom: 24px;                /* Espaço entre o formulário e a lista */
 }
+
+/* Campo onde o usuário digita a tarefa */
 input {
-    flex: 1;
-    padding: 10px;
+    flex: 1;                            /* Ocupa todo o espaço que sobrar */
+    padding: 10px;                      /* Espaço interno */
     font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #ccc;             /* Borda cinza fina */
+    border-radius: 6px;                 /* Cantos arredondados */
 }
+
+/* Campo quando está selecionado (o usuário clicou nele) */
+input:focus {
+    outline: none;                      /* Remove o contorno padrão do navegador */
+    border-color: #1f3a5f;              /* Borda azul para dar feedback */
+}
+
+/* Botões em geral (o Adicionar usa este estilo) */
 button {
     padding: 10px 16px;
     font-size: 16px;
-    background-color: #1f3a5f;
-    color: white;
-    border: none;
+    background-color: #1f3a5f;          /* Azul escuro */
+    color: white;                       /* Cor do texto */
+    border: none;                       /* Sem borda */
     border-radius: 6px;
-    cursor: pointer;
+    cursor: pointer;                    /* Mãozinha ao passar o mouse */
 }
+
+/* Botão quando o mouse passa por cima */
 button:hover {
-    background-color: #2d5287;
+    background-color: #2d5287;          /* Azul um pouco mais claro */
 }
+
+
+/* ==========================================================
+   LISTA DE TAREFAS: cartões e botão Excluir
+   ========================================================== */
+
+/* Lista sem marcadores (bolinhas) e sem recuo */
 ul {
     list-style: none;
     padding: 0;
 }
+
+/* Cada tarefa vira um "cartão" branco */
 li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: flex;                      /* Texto e botão em linha */
+    justify-content: space-between;     /* Texto na esquerda, botão na direita */
+    align-items: center;                /* Alinha os dois na vertical */
     background-color: white;
     padding: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 8px;                 /* Espaço entre os cartões */
     border-radius: 6px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);   /* Sombra leve */
 }
+
+/* Botão Excluir: só os botões que estão dentro de um <li> */
 li button {
-    background-color: #c0392b;
-    padding: 6px 12px;
+    background-color: #c0392b;          /* Vermelho (sobrescreve o azul) */
+    padding: 6px 12px;                  /* Menor que o botão Adicionar */
     font-size: 14px;
 }
+
+/* Botão Excluir com o mouse por cima */
 li button:hover {
-    background-color: #e74c3c;
+    background-color: #e74c3c;          /* Vermelho mais claro */
 }
+
+
+/* ==========================================================
+   CELULAR: ajustes para telas de até 600px
+   ========================================================== */
 @media (max-width: 600px) {
+
+    /* Menos espaço nas laterais, para aproveitar a tela */
     body {
         padding: 0 8px;
     }
+
+    /* Campo e botão ficam um embaixo do outro */
     form {
         flex-direction: column;
     }
+
+    /* Título menor */
     h1 {
         font-size: 24px;
     }
-}
-input:focus {
-    outline: none;
-    border-color: #1f3a5f;
-    
 }

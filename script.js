@@ -3,12 +3,30 @@ const formulario = document.querySelector("#form-tarefa");
 const campo = document.querySelector("#campo-tarefa");
 const lista = document.querySelector("#lista-tarefas");
 
+// Tira uma "foto" da lista e guarda no caderninho do navegador
+function salvar() {
+    const tarefas = [];
+
+    lista.querySelectorAll("li").forEach(function (item) {
+        const span = item.querySelector("span");
+        tarefas.push({
+            texto: span.textContent,
+            concluida: span.classList.contains("concluida")
+        });
+    });
+
+    localStorage.setItem("tarefas", JSON.stringify(tarefas));
+}
+
 // Cria um novo item <li> e coloca na lista
-function criarTarefa(texto) {
+function criarTarefa(texto, concluida) {
     const item = document.createElement("li");
 
     const span = document.createElement("span");
     span.textContent = texto;
+    if (concluida) {
+        span.classList.add("concluida");
+    }
 
     const botaoExcluir = document.createElement("button");
     botaoExcluir.textContent = "Excluir";
@@ -16,6 +34,15 @@ function criarTarefa(texto) {
     item.appendChild(span);
     item.appendChild(botaoExcluir);
     lista.appendChild(item);
+}
+
+// Lê o caderninho e recria os cartões
+function carregar() {
+    const salvas = JSON.parse(localStorage.getItem("tarefas")) || [];
+
+    salvas.forEach(function (tarefa) {
+        criarTarefa(tarefa.texto, tarefa.concluida);
+    });
 }
 
 // Quando o formulário for enviado...
@@ -28,21 +55,27 @@ formulario.addEventListener("submit", function (evento) {
         return;
     }
 
-    criarTarefa(texto);     // Adiciona a tarefa na tela
-    campo.value = "";       // Limpa o campo
-    campo.focus();          // Devolve o cursor ao campo
+    criarTarefa(texto, false);
+    salvar();
+    campo.value = "";
+    campo.focus();
 });
+
 // Quando clicarem em algo dentro da lista...
 lista.addEventListener("click", function (evento) {
 
-    // Se clicaram em um botão (Excluir): remove o cartão
+    // Botão Excluir: remove o cartão
     if (evento.target.tagName === "BUTTON") {
-        const item = evento.target.parentElement;
-        item.remove();
+        evento.target.parentElement.remove();
+        salvar();
     }
 
-    // Se clicaram no texto: marca ou desmarca como concluída
+    // Texto da tarefa: marca ou desmarca como concluída
     if (evento.target.tagName === "SPAN") {
         evento.target.classList.toggle("concluida");
+        salvar();
     }
 });
+
+// Ao abrir a página, carrega as tarefas guardadas
+carregar();

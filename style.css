@@ -15,8 +15,8 @@ form {
     gap: 8px;
     margin-bottom: 24px;
 }
-Input {
-    Flex: 1;
+input {
+    flex: 1;
     padding: 10px;
     font-size: 16px;
     border: 1px solid #ccc;
@@ -55,4 +55,20 @@ li button {
 }
 li button:hover {
     background-color: #e74c3c;
+}
+@media (max-width: 600px) {
+    body {
+        padding: 0 8px;
+    }
+    form {
+        flex-direction: column;
+    }
+    h1 {
+        font-size: 24px;
+    }
+}
+input:focus {
+    outline: none;
+    border-color: #1f3a5f;
+    
 }

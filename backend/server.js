@@ -1,28 +1,37 @@
-// Importa o Express
 const express = require("express");
 const path = require("path");
+const { DatabaseSync } = require("node:sqlite");
 
-// Cria o servidor
 const app = express();
 const PORTA = 3000;
 
-// Permite ao servidor entender dados enviados em formato JSON
 app.use(express.json());
-// Entrega os arquivos da pasta frontend (index.html, style.css, script.js)
 app.use(express.static(path.join(__dirname, "..", "frontend")));
 
-// "Caderninho" do servidor (por enquanto, na memória)
-let tarefas = [
-    { id: 1, texto: "Estudar HTML", concluida: false }
-];
-let proximoId = 2;
+// Abre (ou cria) o arquivo do banco de dados
+const banco = new DatabaseSync(path.join(__dirname, "tarefas.db"));
+
+// Cria a tabela, se ainda não existir
+banco.exec(`
+    CREATE TABLE IF NOT EXISTS tarefas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        texto TEXT NOT NULL,
+        concluida INTEGER NOT NULL DEFAULT 0
+    )
+`);
+
+// Converte a linha do banco para o formato que a página espera
+function formatar(linha) {
+    return { id: linha.id, texto: linha.texto, concluida: linha.concluida === 1 };
+}
 
 // GET /tarefas: devolve todas as tarefas
 app.get("/tarefas", function (req, res) {
-    res.json(tarefas);
+    const linhas = banco.prepare("SELECT * FROM tarefas ORDER BY id").all();
+    res.json(linhas.map(formatar));
 });
 
-// POST /tarefas: recebe uma tarefa nova e guarda
+// POST /tarefas: cria uma tarefa
 app.post("/tarefas", function (req, res) {
     const texto = req.body.texto;
 
@@ -30,21 +39,20 @@ app.post("/tarefas", function (req, res) {
         return res.status(400).json({ erro: "O texto é obrigatório" });
     }
 
-    const nova = { id: proximoId, texto: texto.trim(), concluida: false };
-    proximoId++;
-    tarefas.push(nova);
+    const resultado = banco
+        .prepare("INSERT INTO tarefas (texto) VALUES (?)")
+        .run(texto.trim());
 
-    res.status(201).json(nova);
+    const nova = banco
+        .prepare("SELECT * FROM tarefas WHERE id = ?")
+        .get(resultado.lastInsertRowid);
+
+    res.status(201).json(formatar(nova));
 });
 
 // DELETE /tarefas/:id: apaga uma tarefa
 app.delete("/tarefas/:id", function (req, res) {
-    const id = Number(req.params.id);
-
-    tarefas = tarefas.filter(function (tarefa) {
-        return tarefa.id !== id;
-    });
-
+    banco.prepare("DELETE FROM tarefas WHERE id = ?").run(Number(req.params.id));
     res.status(204).send();
 });
 
@@ -52,20 +60,18 @@ app.delete("/tarefas/:id", function (req, res) {
 app.patch("/tarefas/:id", function (req, res) {
     const id = Number(req.params.id);
 
-    const tarefa = tarefas.find(function (t) {
-        return t.id === id;
-    });
+    const tarefa = banco.prepare("SELECT * FROM tarefas WHERE id = ?").get(id);
 
     if (!tarefa) {
         return res.status(404).json({ erro: "Tarefa não encontrada" });
     }
 
-    tarefa.concluida = !tarefa.concluida;
+    const novoValor = tarefa.concluida === 1 ? 0 : 1;
+    banco.prepare("UPDATE tarefas SET concluida = ? WHERE id = ?").run(novoValor, id);
 
-    res.json(tarefa);
+    res.json({ id: tarefa.id, texto: tarefa.texto, concluida: novoValor === 1 });
 });
 
-// Liga o servidor (sempre por último)
 app.listen(PORTA, function () {
     console.log("Servidor rodando em http://localhost:" + PORTA);
 });

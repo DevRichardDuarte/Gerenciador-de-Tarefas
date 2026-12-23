@@ -1,4 +1,5 @@
 // Pega os elementos da página pelo id
+const contador = document.querySelector("#contador");
 const formulario = document.querySelector("#form-tarefa");
 const campo = document.querySelector("#campo-tarefa");
 const lista = document.querySelector("#lista-tarefas");
@@ -22,6 +23,18 @@ function criarTarefa(tarefa) {
     lista.appendChild(item);
 }
 
+// Atualiza o texto do contador
+function atualizarContador() {
+    const total = lista.querySelectorAll("li").length;
+    const pendentes = lista.querySelectorAll("li span:not(.concluida)").length;
+
+    if (total === 0) {
+        contador.textContent = "Nenhuma tarefa ainda. Adicione a primeira!";
+    } else {
+        contador.textContent = "Pendentes: " + pendentes + " de " + total;
+    }
+}
+
 // Pede ao servidor as tarefas e mostra na tela
 async function carregar() {
     const resposta = await fetch("/tarefas");
@@ -30,6 +43,7 @@ async function carregar() {
     tarefas.forEach(function (tarefa) {
         criarTarefa(tarefa);
     });
+    atualizarContador();
 }
 
 // Quando o formulário for enviado...
@@ -51,6 +65,7 @@ formulario.addEventListener("submit", async function (evento) {
 
     const nova = await resposta.json();     // O servidor devolve a tarefa com o id
     criarTarefa(nova);
+    atualizarContador();
 
     campo.value = "";
     campo.focus();
@@ -64,6 +79,7 @@ lista.addEventListener("click", async function (evento) {
         const item = evento.target.parentElement;
         await fetch("/tarefas/" + item.dataset.id, { method: "DELETE" });
         item.remove();
+        atualizarContador();
     }
 
     // Texto: marca ou desmarca no servidor e na tela
@@ -71,6 +87,7 @@ lista.addEventListener("click", async function (evento) {
         const item = evento.target.parentElement;
         await fetch("/tarefas/" + item.dataset.id, { method: "PATCH" });
         evento.target.classList.toggle("concluida");
+        atualizarContador();
     }
 });
 

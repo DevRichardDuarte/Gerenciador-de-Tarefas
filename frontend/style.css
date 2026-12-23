@@ -104,7 +104,12 @@ li span.concluida {
     text-decoration: line-through;   /* Risco no meio do texto */
     color: #888;                     /* Cinza */
 }
-
+/* Contador de tarefas pendentes */
+#contador {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
 /* ==========================================================
    CELULAR: ajustes para telas de até 600px
    ========================================================== */

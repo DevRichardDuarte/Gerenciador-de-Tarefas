@@ -1,25 +1,26 @@
 # Gerenciador de Tarefas
 
-Projeto full stack de lista de tarefas, criado para praticar desenvolvimento web.
+Aplicação full stack para gerenciar tarefas: adicionar, marcar como concluída e excluir. Os dados ficam salvos em um banco de dados.
 
 ## Funcionalidades
 
-- [x] Layout da página (HTML e CSS)
-- [x] Layout responsivo para celular
 - [x] Adicionar tarefas
 - [x] Marcar tarefas como concluídas
 - [x] Excluir tarefas
-- [x] Salvar tarefas em banco de dados
+- [x] Layout responsivo para celular
+- [x] Tarefas salvas em banco de dados (SQLite)
 
 ## Tecnologias
 
-- HTML
-- CSS
-- JavaScript (em andamento)
+- **Front-end:** HTML, CSS e JavaScript
+- **Back-end:** Node.js e Express
+- **Banco de dados:** SQLite
 
 ## Como rodar
 
-Abra o arquivo `index.html` no navegador.
+1. Instale o [Node.js](https://nodejs.org)
+2. Clone o repositório
+3. No terminal, entre na pasta do back-end e instale as dependências:
 
 ## Autor
 

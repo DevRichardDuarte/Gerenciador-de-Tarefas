@@ -71,7 +71,11 @@ app.patch("/tarefas/:id", function (req, res) {
 
     res.json({ id: tarefa.id, texto: tarefa.texto, concluida: novoValor === 1 });
 });
-
+// DELETE /concluidas: apaga todas as tarefas concluídas
+app.delete("/concluidas", function (req, res) {
+    banco.prepare("DELETE FROM tarefas WHERE concluida = 1").run();
+    res.status(204).send();
+});
 app.listen(PORTA, function () {
     console.log("Servidor rodando em http://localhost:" + PORTA);
 });

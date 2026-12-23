@@ -3,6 +3,7 @@ const contador = document.querySelector("#contador");
 const formulario = document.querySelector("#form-tarefa");
 const campo = document.querySelector("#campo-tarefa");
 const lista = document.querySelector("#lista-tarefas");
+const botaoLimpar = document.querySelector("#limpar-concluidas");
 
 // Cria um cartão de tarefa na tela
 function criarTarefa(tarefa) {
@@ -89,6 +90,15 @@ lista.addEventListener("click", async function (evento) {
         evento.target.classList.toggle("concluida");
         atualizarContador();
     }
+});
+// Botão Limpar Concluídas: apaga todas as tarefas concluídas no servidor e na tela
+botaoLimpar.addEventListener("click", async function () {
+    await fetch("/concluidas", { method: "DELETE" });
+
+    document.querySelectorAll("li span.concluida").forEach(function (span) {
+        span.parentElement.remove();
+    });
+    atualizarContador();
 });
 
 // Ao abrir a página, carrega as tarefas do servidor

@@ -7,6 +7,8 @@ Aplicação full stack para gerenciar tarefas: adicionar, marcar como concluída
 - [x] Adicionar tarefas
 - [x] Marcar tarefas como concluídas
 - [x] Excluir tarefas
+- [x] Contador de tarefas pendentes
+- [x] Limpar todas as tarefas concluídas de uma vez
 - [x] Layout responsivo para celular
 - [x] Tarefas salvas em banco de dados (SQLite)
 

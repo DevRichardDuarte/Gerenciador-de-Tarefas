@@ -153,7 +153,13 @@ li span.concluida {
 #limpar-concluidas:hover {
     background-color: #5a6268;
 }
-
+/* Aviso de erro do formulário */
+#mensagem-erro {
+    color: #c0392b;
+    font-size: 14px;
+    margin-top: -16px;
+    margin-bottom: 12px;
+}
 /* ==========================================================
    CELULAR: ajustes para telas de até 600px
    ========================================================== */

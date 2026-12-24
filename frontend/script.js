@@ -4,6 +4,7 @@ const formulario = document.querySelector("#form-tarefa");
 const campo = document.querySelector("#campo-tarefa");
 const lista = document.querySelector("#lista-tarefas");
 const botaoLimpar = document.querySelector("#limpar-concluidas");
+const mensagemErro = document.querySelector("#mensagem-erro");
 
 // Cria um cartão de tarefa na tela
 function criarTarefa(tarefa) {
@@ -54,8 +55,11 @@ formulario.addEventListener("submit", async function (evento) {
     const texto = campo.value.trim();
 
     if (texto === "") {
+        mensagemErro.textContent = "Digite uma tarefa antes de adicionar.";
         return;
     }
+
+    mensagemErro.textContent = "";  // Limpa o aviso se deu tudo certo
 
     // Envia a tarefa nova ao servidor
     const resposta = await fetch("/tarefas", {
@@ -70,6 +74,11 @@ formulario.addEventListener("submit", async function (evento) {
 
     campo.value = "";
     campo.focus();
+});
+
+// Quando o usuário começa a digitar, o aviso some
+campo.addEventListener("input", function () {
+    mensagemErro.textContent = "";
 });
 
 // Quando clicarem em algo dentro da lista...
